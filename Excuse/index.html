@@ -1,0 +1,132 @@
+<html>
+<head>
+    <title>My Web Page</title>
+     
+    <style>
+        /* CSS code to style the web page */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin:0;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-top: 50px;
+            background:white;
+            padding:20px 10px 20px 10px;
+            width: 600px;
+            margin:auto;
+        }
+        #click {
+            color: white;
+            text-align: center;
+            margin-top: 50px;
+            background:gray;
+            padding:20px 10px 20px 10px;
+            width: 600px;
+            margin:auto;
+            position: relative;
+            left: 220px;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="excuse">My dog ate my homework</h1>  
+    <!--<button id="click" onclick="excuseGenerator()">Click Me</button>-->
+    
+   <script>
+        // JavaScript code to add interactivity to the web page
+        //document.addEventListener('DOMContentLoaded', function() {
+        //   var heading = document.querySelector('h1');
+        //    heading.style.color = 'blue'; // Change the color of the heading to blue
+        //});
+
+        /* function generateExcuse() {
+            let randomWho = who[Math.floor(Math.random() * who.length)];
+            let randomAction = action[Math.floor(Math.random() * action.length)];
+            let randomWhat = what[Math.floor(Math.random() * what.length)];
+            let randomWhen = when[Math.floor(Math.random() * when.length)];
+            return `${randomWho} ${randomAction} ${randomWhat} ${randomWhen}.`;
+        }
+        */
+
+    
+
+        function excuseGenerator(){
+
+            //Step 1: Create Variables for Random Text Generation
+            let who = ['The dog', 'My grandma', 'The mailman', 'My bird'];
+            let action = ['ate', 'peed', 'crushed', 'broke'];
+            let what = ['my homework', 'my phone', 'the car'];
+            let when = ['before the class', 'when I was sleeping', 'while I was exercising', 'during my lunch', 'while I was praying'];
+
+            //Step 2: Create an Object with all Excuses
+            var excuses = {
+                excuse1:who,
+                excuse2:action,
+                excuse3:what,
+                excuse4:when,
+                excuse5: []
+            };
+            //console.log(excuses);
+            //console.log(excuses.excuse1[0]);
+
+            //Step 3: Create a Random Number from 1-4
+            let randomNum = Math.floor(Math.random() * 5) +1;
+            console.log(randomNum);
+            
+            //Step 4: Loop through object
+            for(var i=0;i<4;i++){
+                
+                // Add all excuses to empty object array randomnly
+                excuses.excuse5.push(excuses.excuse1[i]);
+                excuses.excuse5.push(excuses.excuse2[i]);
+                excuses.excuse5.push(excuses.excuse3[i]);
+                excuses.excuse5.push(excuses.excuse4[i]);
+                
+                //console.log(excuses.excuse1[i]);
+                //console.log(excuses.excuse2[i]);
+                //console.log(excuses.excuse3[i]);
+                //console.log(excuses.excuse4[i]);
+                //console.log(excuses.excuse5[i]);
+                //excuses.excuse5[i] = excuses.excuse1[randomNum];
+                console.log(excuses);
+
+                //Add New Random Excuse to InnerHTML H1 Element
+                document.querySelector('#excuse').innerHTML = excuses.excuse1[randomNum] + " " + excuses.excuse2[randomNum] + " " + excuses.excuse3[randomNum] + " " + excuses.excuse4[randomNum];
+
+            }
+            
+
+
+
+        }
+
+        window.onload = excuseGenerator();
+
+        console.log("this is a test again");
+        console.dir(Math);
+        console.dir(console);
+        console.dir(document);
+        console.log(document.location.href);
+        console.log(location);
+
+        
+        //console.dir(window.open('google.com'));
+        //alert(location);
+        //console.dir(location);
+        
+        //window.onload = window.open("https://google.com", "_blank");
+        //console.log(document.getElementById("excuse"));
+        //console.log(test2);
+        //document.write("This is a testing string");
+        
+        
+
+        
+       
+
+    </script>
+</body>
+</html>
